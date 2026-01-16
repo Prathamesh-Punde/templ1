@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Sales — Perfect Software Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#0b5cff;--orange:#ff8a00;--dark:#020617;--muted:#6b7280;--white:#ffffff;--radius:18px;--shadow:0 18px 48px rgba(2,6,23,0.08);}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:
+      radial-gradient(circle at 10% 10%, rgba(11,92,255,0.03), transparent 12%),
+      linear-gradient(180deg, rgba(255,138,0,0.09) 0%, rgba(255,138,0,0.03) 40%),
+      radial-gradient(circle at 90% 80%, rgba(255,138,0,0.08), transparent 16%),
+      linear-gradient(180deg,#fbfdff,#f7f2ee);
+      color:var(--dark);}
+    .container{max-width:1100px;margin:56px auto;padding:0 20px}
+
+    /* NAVBAR (matches home) */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(2,6,23,0.04);
+    }
+
+    .nav-container {
+      max-width: 1250px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue), var(--orange));
+      color: white !important;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* NAVBAR OFFSET */
+    .hero { padding-top: 140px; }
+
+    @media(max-width: 900px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        flex-direction: column;
+        background: #ffffff;
+        width: 100%;
+        height: calc(100vh - 70px);
+        padding: 28px;
+        gap: 18px;
+        transition: right 0.35s ease;
+        box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+      }
+
+      .nav-links.active { right: 0; }
+
+      .menu-toggle { display: block; }
+    }
+
+    /* Page layout matching the image */
+    .hero{padding-top:120px}
+    .contact-hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:start}
+
+    .left-panel{padding:36px;border-radius:12px;background:linear-gradient(180deg,#f6fbff,#eef6ff);box-shadow:var(--shadow)}
+    .left-panel h1{font-size:36px;margin-bottom:10px}
+    .left-panel p{color:var(--muted);margin-bottom:18px}
+    .contact-info{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+    .contact-line{display:flex;gap:12px;align-items:center;color:var(--muted)}
+    .contact-line strong{display:block;color:var(--dark)}
+    .map-wrapper{margin-top:18px;border-radius:10px;overflow:hidden;height:220px;box-shadow:0 14px 40px rgba(2,6,23,0.06)}
+
+    .form-card{background:var(--white);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+    .form-card label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .form-card input,.form-card textarea{width:100%;padding:12px;border:1px solid rgba(2,6,23,0.06);border-radius:10px;margin-bottom:12px}
+    .form-card textarea{min-height:140px}
+    .submit{display:inline-block;padding:12px 28px;border-radius:999px;border:none;background:linear-gradient(135deg,var(--blue),var(--orange));color:white;font-weight:700;cursor:pointer}
+
+    footer{margin-top:40px;padding:24px 0;color:var(--muted);border-top:1px solid rgba(2,6,23,0.04)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+
+    @media(max-width:980px){.contact-hero{grid-template-columns:1fr}.container{margin:24px auto}.hero{padding-top:100px}}
+    /* Footer & social (copied from home page) */
+    footer { background: #ffffff; color: var(--muted); padding: 60px 0 40px; border-top: 1px solid rgba(2,6,23,0.04); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    footer h4 { color: var(--dark); margin-bottom: 12px; }
+    footer a { display: block; margin-bottom: 8px; color: var(--muted); text-decoration: none; }
+    .social-links { display:flex; gap:10px; align-items:center; }
+    .social-btn { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; text-decoration:none; box-shadow:0 8px 20px rgba(2,6,23,0.06); }
+    .social-btn.facebook { background:#1877F2; }
+    .social-btn.instagram { background:linear-gradient(45deg,#f58529,#dd2a7b); }
+    .social-btn.linkedin { background:#0A66C2; }
+    .social-btn:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(2,6,23,0.12); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (copied from home page) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.jpeg" alt="Perfect Software Solutions" class="logo-img">
+        <span>Perfect</span> Software Solutions
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#">Products</a>
+        <a href="contact.html">Contact us</a>
+        <a href="#">Support</a>
+        <a href="#" class="nav-cta">Book Demo</a>
+      </nav>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="contact-hero">
+        <div class="left-panel">
+          <h1>Contact Sales</h1>
+          <p>Have a question about our billing software? Fill out the form and our team will get back to you within 24 hours.</p>
+
+          <div class="contact-info">
+            <div class="contact-line">
+              <div style="font-size:20px">✉</div>
+              <div><strong>Uday_chatupale@yahoo.in</strong><div style="color:var(--muted);font-size:13px">Email us anytime</div></div>
+            </div>
+
+            <div class="contact-line">
+              <div style="font-size:20px">📞</div>
+              <div><strong>9168012341</strong><div style="color:var(--muted);font-size:13px">Call / WhatsApp</div></div>
+            </div>
+          </div>
+          <div class="map-wrapper">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3478.712362258759!2d75.33207371043635!3d19.868749481428807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdb980d62c9a229%3A0x5472fe95062206b1!2sPerfect%20Software%20Solution!5e1!3m2!1sen!2sin!4v1768372297130!5m2!1sen!2sin" width="100%" height="100%" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" onsubmit="return sendMail(event)">
+            <label for="name">Name</label>
+            <input id="name" name="name" required>
+            <label for="mobile">Mobile Number</label>
+            <input id="mobile" name="mobile" required>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+            <label for="software">Software name</label>
+            <input id="software" name="software">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+            <div style="text-align:right;margin-top:8px">
+              <button class="submit" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (copied from home page) -->
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <h4>Perfect Software Solutions</h4>
+          <p>22+ years of powering Indian businesses with reliable, scalable software.</p>
+          <div class="footer-social" style="margin-top:16px;">
+            <span style="display:block; font-size:13px; color:var(--muted); margin-bottom:8px;">Follow us</span>
+            <div class="social-links">
+              <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn facebook">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07C2 17.09 5.66 21.13 10.44 21.95v-6.97H8.08v-2.82h2.36V9.41c0-2.33 1.39-3.61 3.52-3.61 1.02 0 2.09.18 2.09.18v2.29h-1.17c-1.15 0-1.51.72-1.51 1.46v1.75h2.57l-.41 2.82h-2.16v6.97C18.34 21.13 22 17.09 22 12.07z" fill="#fff"/></svg>
+              </a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.2" fill="none"/><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" stroke="#fff" stroke-width="1.2" fill="none"/><circle cx="17.5" cy="6.5" r="0.8" fill="#fff"/></svg>
+              </a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-btn linkedin">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8.5h5V24H0V8.5zM8 8.5h4.77v2.12h.07c.66-1.25 2.28-2.56 4.7-2.56C22.39 8.06 24 10.2 24 13.86V24h-5v-9.48c0-2.26-.04-5.16-3.14-5.16-3.14 0-3.62 2.45-3.62 4.99V24H8V8.5z" fill="#fff"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a>Products</a>
+          <a>About Us</a>
+          <a>Support</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a>📞 +91 9168012341</a>
+          <a>✉ Uday_chatupale@yahoo.in</a>
+          <a>📍 Maharashtra, India</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function sendMail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const software = (document.getElementById('software') || {}).value ? document.getElementById('software').value.trim() : '';
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message||!mobile){ alert('Please fill all required fields.'); return false; }
+      const subject = 'Contact Sales Request';
+      const body = encodeURIComponent(`Name: ${name}\nMobile: ${mobile}\nEmail: ${email}\nSoftware: ${software}\n\n${message}`);
+      window.location.href = `mailto:contact@perfectcss.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      return false;
+    }
+
+    function toggleMenu(){ const links = document.querySelector('.nav-links'); if(links) links.classList.toggle('active'); }
+  </script>
+</body>
+</html>
